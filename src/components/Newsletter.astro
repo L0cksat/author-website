@@ -1,0 +1,34 @@
+---
+import { siteConfig, type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const show =
+  siteConfig.newsletter.enabled && siteConfig.newsletter.formActionUrl.length > 0;
+---
+
+{
+  show && (
+    <section class="section">
+      <div class="wrap panel">
+        <p class="kicker">{copy.contact.newsletterKicker}</p>
+        <h2>{copy.contact.newsletterTitle}</h2>
+        <p class="lead">{copy.contact.newsletterLead}</p>
+        <form class="form" action={siteConfig.newsletter.formActionUrl} method="post">
+          <label>
+            {copy.contact.newsletterEmail}
+            <input type="email" name="EMAIL" required autocomplete="email" />
+          </label>
+          <button class="btn btn-primary" type="submit">
+            {copy.contact.newsletterCta}
+          </button>
+        </form>
+      </div>
+    </section>
+  )
+}

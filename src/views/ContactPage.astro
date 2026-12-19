@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Newsletter from "../components/Newsletter.astro";
+import { siteConfig, type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+import { localePath } from "../i18n/utils";
+import { personSchema } from "../lib/schema";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const formReady =
+  siteConfig.contact.formActionUrl.length > 0 &&
+  !siteConfig.contact.formActionUrl.includes("placeholder");
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.meta.contactTitle}
+  description={copy.meta.contactDescription}
+  path={localePath(locale, "contact")}
+  jsonLd={personSchema(locale)}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">{copy.contact.kicker}</p>
+      <h1>{copy.contact.title}</h1>
+      <p class="lead">{copy.contact.lead}</p>
+    </div>
+  </section>
+  <Newsletter locale={locale} />
+  <section class="section">
+    <div class="wrap">
+      <form
+        class="form panel contact-form"
+        action={formReady ? siteConfig.contact.formActionUrl : undefined}
+        method={formReady ? "post" : undefined}
+      >
+        <label class="hp" aria-hidden="true">
+          {copy.contact.honeypot}
+          <input
+            type="text"
+            name={siteConfig.contact.honeypotField}
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </label>
+        <label>
+          {copy.contact.name}
+          <input type="text" name="name" required autocomplete="name" />
+        </label>
+        <label>
+          {copy.contact.email}
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+        <label>
+          {copy.contact.subject}
+          <input type="text" name="subject" required />
+        </label>
+        <label>
+          {copy.contact.message}
+          <textarea name="message" required minlength="10"></textarea>
+        </label>
+        {
+          formReady ? (
+            <button class="btn btn-primary" type="submit">
+              {copy.contact.send}
+            </button>
+          ) : (
+            <>
+              <p class="muted">{copy.contact.unavailable}</p>
+              <button class="btn btn-primary" type="submit" disabled>
+                {copy.contact.send}
+              </button>
+            </>
+          )
+        }
+      </form>
+    </div>
+  </section>
+</BaseLayout>

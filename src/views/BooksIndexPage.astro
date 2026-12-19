@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+import { localePath } from "../i18n/utils";
+import { getBooks } from "../lib/content";
+import { personSchema } from "../lib/schema";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const books = await getBooks(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.meta.booksTitle}
+  description={copy.meta.booksDescription}
+  path={localePath(locale, "books")}
+  jsonLd={personSchema(locale)}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">{copy.books.kicker}</p>
+      <h1>{copy.books.title}</h1>
+      <p class="lead">{copy.books.lead}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap card-grid">
+      {
+        books.map((book) => (
+          <article class="book-card">
+            {book.data.coverSmall && (
+              <img
+                class="book-cover"
+                src={book.data.coverSmall}
+                alt={book.data.title}
+                width="334"
+                height="504"
+              />
+            )}
+            <p class="kicker">
+              {book.data.status === "published" ? copy.books.published : copy.books.forthcoming}
+            </p>
+            <h2>{book.data.title}</h2>
+            {book.data.workingTitle && <p class="muted">{copy.books.workingTitle}</p>}
+            <p class="lead">{book.data.blurb.split("\n")[0]}</p>
+            <a class="btn btn-ghost" href={localePath(locale, `books/${book.data.routeSlug}`)}>
+              {copy.books.readMore}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

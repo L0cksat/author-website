@@ -1,0 +1,58 @@
+---
+import { siteConfig, type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+import { localePath } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="kicker">{copy.footer.publishedBy}</p>
+      <div class="publisher-badge">
+        {
+          siteConfig.publisher.url ? (
+            <a href={siteConfig.publisher.url} rel="noopener noreferrer">
+              <img
+                src={siteConfig.publisher.logoPath}
+                width="240"
+                height="64"
+                alt={`${siteConfig.publisher.name}, ${siteConfig.publisher.location}`}
+              />
+            </a>
+          ) : (
+            <img
+              src={siteConfig.publisher.logoPath}
+              width="240"
+              height="64"
+              alt={`${siteConfig.publisher.name}, ${siteConfig.publisher.location}`}
+            />
+          )
+        }
+      </div>
+      <p class="muted">{siteConfig.publisher.name} · {copy.footer.publisherNote}</p>
+    </div>
+    <nav class="footer-nav" aria-label={copy.footer.navLabel}>
+      <a href={localePath(locale, "about")}>{copy.nav.about}</a>
+      <a href={localePath(locale, "media-kit")}>{copy.nav.media}</a>
+      <a href={localePath(locale, "privacy-policy")}>{copy.nav.privacy}</a>
+      <a href={localePath(locale, "contact")}>{copy.nav.contact}</a>
+    </nav>
+    <div>
+      <p class="muted">
+        {copy.footer.artCredit}{" "}
+        <a href={siteConfig.artCredit.url} rel="noopener noreferrer" target="_blank">
+          {siteConfig.artCredit.name}
+        </a>
+      </p>
+      <p class="muted">© {year} {siteConfig.author.legalName}. {copy.footer.rights}</p>
+    </div>
+  </div>
+</footer>

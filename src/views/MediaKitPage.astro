@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig, type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+import { localePath } from "../i18n/utils";
+import { personSchema } from "../lib/schema";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.meta.mediaTitle}
+  description={copy.meta.mediaDescription}
+  path={localePath(locale, "media-kit")}
+  jsonLd={personSchema(locale)}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">{copy.media.kicker}</p>
+      <h1>{copy.media.title}</h1>
+      <p class="lead">{copy.media.lead}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap media-grid">
+      <img
+        class="book-cover"
+        src={siteConfig.assets.bookCover}
+        alt={copy.media.bookTitle}
+        width="564"
+        height="851"
+      />
+      <div class="panel">
+        <h2>{copy.media.bookTitle}</h2>
+        <p class="lead">{copy.media.bookLead}</p>
+        <a class="btn btn-primary" href={siteConfig.assets.mediaKitPdf} download>
+          {copy.media.download}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

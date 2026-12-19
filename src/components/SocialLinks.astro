@@ -1,0 +1,24 @@
+---
+import { siteConfig, type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+---
+
+<ul class="social-list">
+  {
+    siteConfig.social.map((item) => (
+      <li>
+        <a href={item.href} rel="noopener noreferrer" target="_blank">
+          {item.label}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+<p class="visually-hidden">{copy.social.follow}</p>

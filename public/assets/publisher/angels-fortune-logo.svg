@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-labelledby="title desc">
+  <title id="title">Angels Fortune</title>
+  <desc id="desc">Placeholder emblem for Angels Fortune, Barcelona. Replace this file with the official logo.</desc>
+  <rect width="240" height="64" rx="4" fill="none"/>
+  <circle cx="28" cy="32" r="18" fill="none" stroke="#c9a27a" stroke-width="1.4"/>
+  <path d="M28 16.5 L31.2 27.2 L42.5 27.2 L33.4 33.6 L36.6 44.4 L28 37.8 L19.4 44.4 L22.6 33.6 L13.5 27.2 L24.8 27.2 Z" fill="none" stroke="#e8d7c3" stroke-width="1.2"/>
+  <text x="56" y="30" fill="#e8d7c3" font-family="Georgia, serif" font-size="16" letter-spacing="1.5">ANGELS FORTUNE</text>
+  <text x="56" y="46" fill="#c9a27a" font-family="Georgia, serif" font-size="10" letter-spacing="2.4">BARCELONA</text>
+</svg>

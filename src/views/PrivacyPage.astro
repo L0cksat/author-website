@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+import { localePath } from "../i18n/utils";
+import { privacyCopy } from "../i18n/privacy";
+import { personSchema } from "../lib/schema";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const privacy = privacyCopy[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.meta.privacyTitle}
+  description={copy.meta.privacyDescription}
+  path={localePath(locale, "privacy-policy")}
+  jsonLd={personSchema(locale)}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>{copy.privacy.title}</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap privacy-copy">
+      {
+        [...privacy.intro, ...privacy.sections].map((section) => (
+          <section>
+            {section.heading && <h2>{section.heading}</h2>}
+            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {section.items && (
+              <ul>
+                {section.items.map((item) => <li>{item}</li>)}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+      <p>
+        <a href={localePath(locale, "contact")}>{copy.nav.contact}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

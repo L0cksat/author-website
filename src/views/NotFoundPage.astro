@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+import { localePath } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const other = locale === "es" ? t("en") : t("es");
+const otherLocale: Locale = locale === "es" ? "en" : "es";
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.meta.notFoundTitle}
+  description={copy.meta.notFoundDescription}
+  path={localePath(locale)}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">{copy.notFound.kicker}</p>
+      <h1>{copy.notFound.title}</h1>
+      <p class="lead">{copy.notFound.lead}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={localePath(locale)}>{copy.notFound.home}</a>
+        <a class="btn btn-ghost" href={localePath(locale, "books")}>{copy.notFound.books}</a>
+      </div>
+      <div class="panel" style="margin-top:2rem; max-width:40rem;">
+        <p class="kicker" lang={otherLocale}>{other.notFound.kicker}</p>
+        <h2 lang={otherLocale}>{other.notFound.title}</h2>
+        <p class="lead" lang={otherLocale}>{other.notFound.lead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href={localePath(otherLocale)}>{other.notFound.home}</a>
+          <a class="btn btn-ghost" href={localePath(otherLocale, "books")}>{other.notFound.books}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

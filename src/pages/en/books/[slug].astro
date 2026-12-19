@@ -1,0 +1,15 @@
+---
+import BookDetailPage from "../../../views/BookDetailPage.astro";
+import { getBooks } from "../../../lib/content";
+
+export async function getStaticPaths() {
+  const books = await getBooks("en");
+  return books.map((book) => ({
+    params: { slug: book.data.routeSlug },
+  }));
+}
+
+const { slug } = Astro.params;
+---
+
+<BookDetailPage locale="en" slug={slug ?? ""} />

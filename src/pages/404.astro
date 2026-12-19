@@ -1,0 +1,10 @@
+---
+import NotFoundPage from "../views/NotFoundPage.astro";
+import { resolveLocale } from "../i18n/utils";
+
+const locale = Astro.url.pathname.startsWith("/en")
+  ? "en"
+  : resolveLocale(Astro.currentLocale);
+---
+
+<NotFoundPage locale={locale} />

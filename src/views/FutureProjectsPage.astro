@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+import { localePath } from "../i18n/utils";
+import { getBooks, getCharacters, paragraphs } from "../lib/content";
+import { personSchema } from "../lib/schema";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const books = (await getBooks(locale)).filter((book) => book.data.status === "forthcoming");
+const characters = await getCharacters(locale);
+
+const adamsArm =
+  locale === "es"
+    ? [
+        "Libro 1: Adam’s Arm: El ascenso de Casey (título provisional)",
+        "Libro 2: Adam’s Arm: La hija de América (título provisional)",
+        "Libro 3: Adam’s Arm: Retribución (título provisional)",
+      ]
+    : [
+        "Book 1: Adam’s Arm: The Rise of Casey (Working Title)",
+        "Book 2: Adam’s Arm: America’s Daughter (Working Title)",
+        "Book 3: Adam’s Arm: Retribution (Working Title)",
+      ];
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.meta.futureTitle}
+  description={copy.meta.futureDescription}
+  path={localePath(locale, "future-projects")}
+  jsonLd={personSchema(locale)}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">{copy.future.kicker}</p>
+      <h1>{copy.future.title}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">{copy.future.seriesKicker}</p>
+      <h2>{copy.future.seriesTitle}</h2>
+      <div class="project-grid">
+        {
+          books.map((book) => (
+            <article class="project-card">
+              <p class="kicker">
+                {locale === "es" ? `Libro ${book.data.bookNumber}` : `Book ${book.data.bookNumber}`}
+              </p>
+              <h3>{book.data.title}</h3>
+              {book.data.workingTitle && <p class="muted">{copy.books.workingTitle}</p>}
+              <p class="lead">{book.data.blurb}</p>
+              <a class="btn btn-ghost" href={localePath(locale, `books/${book.data.routeSlug}`)}>
+                {copy.books.readMore}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="ember-rule" aria-hidden="true"></div>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">{copy.future.comicKicker}</p>
+      <h2>{copy.future.comicTitle}</h2>
+      <p class="lead">{copy.future.comicBody}</p>
+      <p class="lead">{copy.future.meetCharacters}</p>
+      <div class="character-grid">
+        {
+          characters.map((character) => (
+            <details class="character-card" id={character.data.routeSlug}>
+              <summary>
+                <div class="character-art">
+                  <img
+                    src={character.data.artwork}
+                    alt={character.data.name}
+                    width="500"
+                    height="500"
+                  />
+                </div>
+                <div class="character-meta">
+                  <h3>{character.data.name}</h3>
+                  <p class="muted">
+                    {copy.future.race}: {character.data.race}
+                  </p>
+                  <p class="muted">{copy.future.openBio}</p>
+                </div>
+              </summary>
+              <div class="character-bio">
+                {paragraphs(character.body).map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap panel">
+      <p class="kicker">{copy.future.adamsKicker}</p>
+      <h2>{copy.future.adamsTitle}</h2>
+      <ul>
+        {adamsArm.map((item) => <li class="lead">{item}</li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

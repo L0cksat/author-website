@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import { siteConfig, type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+import { localePath } from "../i18n/utils";
+import { personSchema } from "../lib/schema";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.meta.aboutTitle}
+  description={copy.meta.aboutDescription}
+  path={localePath(locale, "about")}
+  image={siteConfig.author.photo}
+  type="profile"
+  jsonLd={personSchema(locale)}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">{copy.about.kicker}</p>
+      <h1>{copy.about.title}</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap about-grid">
+      <div class="about-photo">
+        <img
+          src={siteConfig.author.photo}
+          alt={copy.about.photoAlt}
+          width="370"
+          height="500"
+        />
+      </div>
+      <div>
+        {copy.about.bio.map((paragraph) => <p class="lead">{paragraph}</p>)}
+        <img
+          class="signature"
+          src={siteConfig.author.signature}
+          alt={copy.about.signatureAlt}
+          width="224"
+          height="54"
+        />
+        <SocialLinks locale={locale} />
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap panel">
+      <p class="kicker">{copy.about.mediaKicker}</p>
+      <h2>{copy.about.mediaTitle}</h2>
+      <p class="lead">{copy.about.mediaLead}</p>
+      <a class="btn btn-primary" href={localePath(locale, "media-kit")}>{copy.about.mediaCta}</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+import { localePath } from "../i18n/utils";
+import { getBook, paragraphs } from "../lib/content";
+import { bookSchema, personSchema } from "../lib/schema";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const copy = t(locale);
+const book = await getBook(locale, slug);
+
+if (!book) {
+  throw new Error(`Missing book ${slug} for locale ${locale}`);
+}
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${book.data.title} | Stephen N. Jones`}
+  description={book.data.blurb.split("\n")[0] ?? copy.meta.booksDescription}
+  path={localePath(locale, `books/${book.data.routeSlug}`)}
+  image={book.data.cover ?? undefined}
+  type="book"
+  jsonLd={[
+    personSchema(locale),
+    bookSchema(locale, {
+      title: book.data.title,
+      blurb: book.data.blurb,
+      cover: book.data.cover,
+      routeSlug: book.data.routeSlug,
+      retailers: book.data.retailers,
+    }),
+  ]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">{book.data.series}</p>
+      <h1>{book.data.title}</h1>
+      {
+        book.data.workingTitle && <p class="muted">{copy.books.workingTitle}</p>
+      }
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap book-showcase">
+      {
+        book.data.cover && (
+          <img
+            class="book-cover"
+            src={book.data.cover}
+            alt={book.data.title}
+            width="564"
+            height="851"
+          />
+        )
+      }
+      <div>
+        <div class="badge-row">
+          <span class="badge">
+            {book.data.status === "published" ? copy.books.published : copy.books.forthcoming}
+          </span>
+          {book.data.categories.map((category) => <span class="badge">{category}</span>)}
+          {book.data.formats.map((format) => <span class="badge">{format}</span>)}
+        </div>
+        {paragraphs(book.data.blurb).map((paragraph) => <p class="lead">{paragraph}</p>)}
+        {
+          book.data.retailers.length > 0 && (
+            <>
+              <h3>{copy.books.retailers}</h3>
+              <div class="button-row">
+                {book.data.retailers.map((retailer) => (
+                  <a class="btn btn-ember" href={retailer.url} rel="noopener noreferrer" target="_blank">
+                    {retailer.name}
+                  </a>
+                ))}
+              </div>
+            </>
+          )
+        }
+        <div class="panel" style="margin-top:1.4rem;">
+          <p class="kicker">{copy.books.publisher}</p>
+          <p>
+            {book.data.publisher ?? copy.books.publisherSlot}
+            {book.data.publisherLocation ? ` · ${book.data.publisherLocation}` : ""}
+          </p>
+        </div>
+        {
+          book.data.spanishEdition && (
+            <div class="panel" style="margin-top:1rem;">
+              <p class="kicker">{copy.books.spanishEdition}</p>
+              <p class="lead">{book.data.spanishEdition.note}</p>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+  {
+    book.data.excerpt && (
+      <section class="section excerpt">
+        <div class="wrap">
+          <p class="kicker">{copy.books.excerpt}</p>
+          <h2>{book.data.excerptLabel}</h2>
+          {paragraphs(book.data.excerpt).map((paragraph) => (
+            <p class="lead">{paragraph}</p>
+          ))}
+        </div>
+      </section>
+    )
+  }
+  <section class="section">
+    <div class="wrap">
+      <a class="btn btn-ghost" href={localePath(locale, "books")}>{copy.books.back}</a>
+    </div>
+  </section>
+</BaseLayout>

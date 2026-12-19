@@ -1,0 +1,62 @@
+---
+import { siteConfig, type Locale } from "../config/site";
+import { htmlLang, localePath, ogLocale, stripLocalePrefix } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  type?: "website" | "book" | "profile";
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  locale,
+  title,
+  description,
+  path = "/",
+  image = siteConfig.assets.ogImage,
+  type = "website",
+  jsonLd,
+} = Astro.props;
+
+const barePath = stripLocalePrefix(path);
+const canonicalPath = localePath(locale, barePath === "/" ? "" : barePath);
+const canonical = new URL(canonicalPath, siteConfig.url).href;
+const esUrl = new URL(localePath("es", barePath === "/" ? "" : barePath), siteConfig.url).href;
+const enUrl = new URL(localePath("en", barePath === "/" ? "" : barePath), siteConfig.url).href;
+const ogImage = new URL(image, siteConfig.url).href;
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="es" href={esUrl} />
+<link rel="alternate" hreflang="en" href={enUrl} />
+<link rel="alternate" hreflang="x-default" href={esUrl} />
+<link rel="icon" href={siteConfig.assets.favicon} type="image/png" />
+<meta name="theme-color" content="#07080c" />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content={ogLocale(locale)} />
+<meta property="og:locale:alternate" content={locale === "es" ? "en_US" : "es_ES"} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:site" content="@ChildofJambheri" />
+{
+  schemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}
+<meta name="language" content={htmlLang(locale)} />
