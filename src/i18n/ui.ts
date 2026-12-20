@@ -10,7 +10,7 @@ export const ui = {
       booksTitle: "Libros | Stephen N. Jones",
       booksDescription:
         "Libros de Stephen N. Jones, incluida la novela Pánico Estelar - Los niños de Jambheria.",
-      futureTitle: "Proyectos futuros | Stephen N. Jones",
+      futureTitle: "Futuros Proyectos | Stephen N. Jones",
       futureDescription:
         "La continuación de la serie Pánico Estelar, el lore de su universo y nuevos proyectos de Stephen N. Jones.",
       aboutTitle: "Sobre el autor | Stephen N. Jones",
@@ -31,7 +31,7 @@ export const ui = {
     nav: {
       home: "Inicio",
       books: "Libros",
-      future: "Proyectos futuros",
+      future: "Futuros Proyectos",
       about: "Sobre mí",
       media: "Kit de prensa",
       contact: "Contacto",
@@ -46,7 +46,7 @@ export const ui = {
       kicker: "Autor",
       genre: "Ciencia ficción",
       ctaBooks: "Leer sus libros",
-      ctaFuture: "Proyectos futuros",
+      ctaFuture: "Futuros Proyectos",
     },
     home: {
       seriesKicker: "Serie Pánico Estelar",
@@ -60,11 +60,11 @@ export const ui = {
       socialLead: "Sigue y comparte con tus amigos",
       purchase: "Comprar el libro",
       futureKicker: "Obra próxima de Stephen",
-      futureTitle: "Proyectos futuros",
+      futureTitle: "Futuros Proyectos",
       futureLead:
         "Descubre otros proyectos de Stephen, incluida la continuación de la serie Pánico Estelar.",
       seriesName: "Pánico Estelar",
-      futureCta: "Proyectos futuros",
+      futureCta: "Futuros Proyectos",
       formats: "Disponible en tapa blanda y libro electrónico",
     },
     books: {
@@ -87,7 +87,7 @@ export const ui = {
     },
     future: {
       kicker: "Obra próxima de Stephen",
-      title: "Proyectos futuros",
+      title: "Futuros Proyectos",
       seriesKicker: "Los libros de Pánico Estelar",
       seriesTitle: "La serie continúa…",
       loreKicker: "Lore de Pánico Estelar",
