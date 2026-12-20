@@ -27,7 +27,8 @@ export const siteConfig = {
     bookCoverSmall: "/assets/book/panico-estelar-cover.jpg",
     bookIntro: "/assets/backgrounds/book-intro-background.jpg",
     bookExcerpt: "/assets/backgrounds/book-excerpt-background.jpg",
-    mediaKitPdf: "/assets/media-kit/children-of-jambheria-media-kit.pdf",
+    mediaKitPdf: "/assets/media-kit/panico-estelar-angels-fortune-media-kit.pdf",
+    mediaKitDownloadName: "Panico-Estelar-Angels-Fortune-Media-Kit.pdf",
   },
   social: [
     {

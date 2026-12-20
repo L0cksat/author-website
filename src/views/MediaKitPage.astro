@@ -39,7 +39,12 @@ const copy = t(locale);
       <div class="panel">
         <h2>{copy.media.bookTitle}</h2>
         <p class="lead">{copy.media.bookLead}</p>
-        <a class="btn btn-primary" href={siteConfig.assets.mediaKitPdf} download>
+        <p class="muted">{copy.media.pdfDetails}</p>
+        <a
+          class="btn btn-primary media-kit-download"
+          href={siteConfig.assets.mediaKitPdf}
+          download={siteConfig.assets.mediaKitDownloadName}
+        >
           {copy.media.download}
         </a>
       </div>

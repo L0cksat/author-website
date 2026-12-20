@@ -384,6 +384,10 @@ h3 {
   gap: 2rem;
 }
 
+.media-kit-download {
+  margin-top: 1rem;
+}
+
 .book-cover {
   width: min(100%, 22rem);
   margin-inline: auto;

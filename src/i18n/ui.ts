@@ -123,10 +123,11 @@ export const ui = {
     media: {
       kicker: "Información para medios sobre los últimos libros",
       title: "Kits de prensa",
-      lead: "A continuación encontrarás el kit de prensa (en formato PDF) del último libro disponible de Stephen N. Jones.",
+      lead: "Dossier de ventas de Angels Fortune para Pánico Estelar - Los niños de Jambheria.",
       bookTitle: "Pánico Estelar - Los niños de Jambheria",
       bookLead:
-        "El primer libro de la serie Los niños de Jambheria, escrito para jóvenes adultos.",
+        "Kit de prensa de Angels Fortune para el primer libro de la serie Pánico Estelar, escrito para jóvenes adultos.",
+      pdfDetails: "PDF · 6 páginas · 6,4 MB · Publicado en abril de 2025",
       download: "Descargar el kit de prensa",
     },
     contact: {
@@ -295,10 +296,11 @@ export const ui = {
     media: {
       kicker: "Media information on the latest books",
       title: "Media Kits",
-      lead: "Below you will find links to the media kits (PDF format) for the latest books available from Stephen N. Jones.",
+      lead: "Angels Fortune sales dossier and media kit for Stellar Panic - The Children of Jambheria.",
       bookTitle: "Stellar Panic - The Children of Jambheria",
       bookLead:
-        "The first book in The Children of Jambheria series written for young adults.",
+        "Angels Fortune media kit for the first book in the Stellar Panic series, written for young adults.",
+      pdfDetails: "PDF · 6 pages · 6.4 MB · Published April 2025",
       download: "Download the media kit",
     },
     contact: {
