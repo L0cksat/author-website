@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { type Locale } from "../config/site";
 import { t } from "../i18n/ui";
-import { localePath } from "../i18n/utils";
+import { booksPath, localePath } from "../i18n/utils";
 
 interface Props {
   locale: Locale;
@@ -27,7 +27,7 @@ const otherLocale: Locale = locale === "es" ? "en" : "es";
       <p class="lead">{copy.notFound.lead}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={localePath(locale)}>{copy.notFound.home}</a>
-        <a class="btn btn-ghost" href={localePath(locale, "books")}>{copy.notFound.books}</a>
+        <a class="btn btn-ghost" href={localePath(locale, booksPath(locale))}>{copy.notFound.books}</a>
       </div>
       <div class="panel" style="margin-top:2rem; max-width:40rem;">
         <p class="kicker" lang={otherLocale}>{other.notFound.kicker}</p>
@@ -35,7 +35,7 @@ const otherLocale: Locale = locale === "es" ? "en" : "es";
         <p class="lead" lang={otherLocale}>{other.notFound.lead}</p>
         <div class="hero-actions">
           <a class="btn btn-ghost" href={localePath(otherLocale)}>{other.notFound.home}</a>
-          <a class="btn btn-ghost" href={localePath(otherLocale, "books")}>{other.notFound.books}</a>
+          <a class="btn btn-ghost" href={localePath(otherLocale, booksPath(otherLocale))}>{other.notFound.books}</a>
         </div>
       </div>
     </div>

@@ -6,19 +6,19 @@ export const ui = {
       siteTitle: "Stephen N. Jones — Autor de ciencia ficción",
       homeTitle: "Stephen N. Jones | Autor de ciencia ficción",
       homeDescription:
-        "Sitio oficial de Stephen N. Jones, autor de la serie de ciencia ficción Children of Jambheria.",
+        "Sitio oficial de Stephen N. Jones, autor de la serie de ciencia ficción Los niños de Jambheria.",
       booksTitle: "Libros | Stephen N. Jones",
       booksDescription:
-        "Libros de Stephen N. Jones, incluida la novela Children of Jambheria: Book 1 - The Procestian War.",
+        "Libros de Stephen N. Jones, incluida la novela Pánico Estelar - Los niños de Jambheria.",
       futureTitle: "Proyectos futuros | Stephen N. Jones",
       futureDescription:
-        "Continuación de Children of Jambheria, el cómic ilustrado y nuevos proyectos de Stephen N. Jones.",
+        "Continuación de Los niños de Jambheria, el cómic ilustrado y nuevos proyectos de Stephen N. Jones.",
       aboutTitle: "Sobre el autor | Stephen N. Jones",
       aboutDescription:
         "Biografía de Stephen N. Jones, autor de ciencia ficción nacido en Swansea y afincado en España.",
       mediaTitle: "Kit de prensa | Stephen N. Jones",
       mediaDescription:
-        "Kit de prensa de Children of Jambheria: Book One - The Procestian War, de Stephen N. Jones.",
+        "Kit de prensa de Pánico Estelar - Los niños de Jambheria, de Stephen N. Jones.",
       contactTitle: "Contacto | Stephen N. Jones",
       contactDescription:
         "Escribe a Stephen N. Jones a través del formulario de contacto.",
@@ -49,7 +49,7 @@ export const ui = {
       ctaFuture: "Proyectos futuros",
     },
     home: {
-      seriesKicker: "Serie Children of Jambheria",
+      seriesKicker: "Serie Los niños de Jambheria",
       seriesTitle: "Presentamos",
       buyBook: "Comprar el libro",
       excerptKicker: "Un extracto de",
@@ -62,7 +62,7 @@ export const ui = {
       futureKicker: "Obra próxima de Stephen",
       futureTitle: "Proyectos futuros",
       futureLead:
-        "Descubre otros proyectos de Stephen, incluida la continuación de la serie Children of Jambheria.",
+        "Descubre otros proyectos de Stephen, incluida la continuación de la serie Los niños de Jambheria.",
       futureCta: "Proyectos futuros",
       formats: "Disponible en tapa blanda y libro electrónico",
     },
@@ -87,14 +87,14 @@ export const ui = {
     future: {
       kicker: "Obra próxima de Stephen",
       title: "Proyectos futuros",
-      seriesKicker: "Libros de Children of Jambheria",
+      seriesKicker: "Libros de Los niños de Jambheria",
       seriesTitle: "La serie continúa…",
-      comicKicker: "Cómic de Children of Jambheria",
+      comicKicker: "Cómic de Los niños de Jambheria",
       comicTitle: "La historia continúa en un cómic ilustrado",
       comicBody:
         "La historia se sitúa en una línea temporal futura, cuando la humanidad ha contactado con diversas formas de vida alienígena y, a través de ese contacto, ha forjado relaciones con esas especies. Cientos de años después nació una federación entre una alianza de humanos y esas razas alienígenas: la Unión Federada Galáctica.",
       meetCharacters:
-        "Conoce a los personajes del cómic Children of Jambheria.",
+        "Conoce a los personajes del cómic Los niños de Jambheria.",
       race: "Raza",
       openBio: "Leer biografía",
       closeBio: "Cerrar biografía",
@@ -108,7 +108,7 @@ export const ui = {
         "Stephen N. Jones nació en Swansea, Gales (Reino Unido), en 1988. Creció en Llanelli antes de mudarse a España en 2001.",
         "Siempre ha sentido pasión por la escritura, y una pasión aún mayor por la ciencia ficción, que comenzó a una edad temprana.",
         "Además de leer y escribir, disfruta de los videojuegos y del deporte: rugby, baloncesto y fútbol.",
-        "Stephen N. Jones empezó a escribir la serie del universo Children of Jambheria en 2011.",
+        "Stephen N. Jones empezó a escribir la serie del universo Los niños de Jambheria en 2011.",
         "Está casado y tiene dos hijos y dos perros.",
       ],
       mediaKicker: "Kits de prensa de los libros de Stephen N. Jones",
@@ -123,9 +123,9 @@ export const ui = {
       kicker: "Información para medios sobre los últimos libros",
       title: "Kits de prensa",
       lead: "A continuación encontrarás el kit de prensa (en formato PDF) del último libro disponible de Stephen N. Jones.",
-      bookTitle: "Children of Jambheria: Book One - The Procestian War",
+      bookTitle: "Pánico Estelar - Los niños de Jambheria",
       bookLead:
-        "El primer libro de la serie Children of Jambheria, escrito para jóvenes adultos.",
+        "El primer libro de la serie Los niños de Jambheria, escrito para jóvenes adultos.",
       download: "Descargar el kit de prensa",
     },
     contact: {
@@ -171,7 +171,6 @@ export const ui = {
     },
     retailers: {
       amazon: "Amazon",
-      smashwords: "Smashwords",
     },
   },
   en: {
@@ -179,10 +178,10 @@ export const ui = {
       siteTitle: "Stephen N. Jones — Science Fiction Author",
       homeTitle: "Stephen N. Jones | Science Fiction Author",
       homeDescription:
-        "Official website of Stephen N. Jones, author of the Children of Jambheria science fiction series.",
+        "Official website of Stephen N. Jones, author of The Children of Jambheria science fiction series.",
       booksTitle: "Books | Stephen N. Jones",
       booksDescription:
-        "Books by Stephen N. Jones, including Children of Jambheria: Book 1 - The Procestian War.",
+        "Books by Stephen N. Jones, including Stellar Panic - The Children of Jambheria.",
       futureTitle: "Future Projects | Stephen N. Jones",
       futureDescription:
         "The continuing Children of Jambheria series, illustrated comic, and new work from Stephen N. Jones.",
@@ -191,7 +190,7 @@ export const ui = {
         "Biography of Stephen N. Jones, science fiction author born in Swansea and based in Spain.",
       mediaTitle: "Media Kit | Stephen N. Jones",
       mediaDescription:
-        "Media kit for Children of Jambheria: Book One - The Procestian War by Stephen N. Jones.",
+        "Media kit for Stellar Panic - The Children of Jambheria by Stephen N. Jones.",
       contactTitle: "Contact | Stephen N. Jones",
       contactDescription: "Send a message to Stephen N. Jones.",
       privacyTitle: "Privacy Policy | Stephen N. Jones",
@@ -221,7 +220,7 @@ export const ui = {
       ctaFuture: "Future projects",
     },
     home: {
-      seriesKicker: "Children of Jambheria Series",
+      seriesKicker: "The Children of Jambheria Series",
       seriesTitle: "Introducing the",
       buyBook: "Buy the book",
       excerptKicker: "An excerpt from",
@@ -259,7 +258,7 @@ export const ui = {
     future: {
       kicker: "Upcoming work from Stephen",
       title: "Future Projects",
-      seriesKicker: "Children of Jambheria Books",
+      seriesKicker: "The Children of Jambheria Books",
       seriesTitle: "The series continues...",
       comicKicker: "Children of Jambheria Comic",
       comicTitle: "The story continues in an illustrated comic",
@@ -295,9 +294,9 @@ export const ui = {
       kicker: "Media information on the latest books",
       title: "Media Kits",
       lead: "Below you will find links to the media kits (PDF format) for the latest books available from Stephen N. Jones.",
-      bookTitle: "Children of Jambheria: Book One - The Procestian War",
+      bookTitle: "Stellar Panic - The Children of Jambheria",
       bookLead:
-        "The first book in the Children of Jambheria series written for young adults.",
+        "The first book in The Children of Jambheria series written for young adults.",
       download: "Download the media kit",
     },
     contact: {
@@ -343,7 +342,6 @@ export const ui = {
     },
     retailers: {
       amazon: "Amazon",
-      smashwords: "Smashwords",
     },
   },
 } as const;

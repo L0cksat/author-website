@@ -4,7 +4,7 @@ import SocialLinks from "../components/SocialLinks.astro";
 import Newsletter from "../components/Newsletter.astro";
 import { siteConfig, type Locale } from "../config/site";
 import { t } from "../i18n/ui";
-import { localePath } from "../i18n/utils";
+import { booksPath, localePath } from "../i18n/utils";
 import { getFeaturedBook, paragraphs } from "../lib/content";
 import { bookSchema, personSchema } from "../lib/schema";
 
@@ -47,7 +47,7 @@ const excerptPreview = paragraphs(book?.data.excerpt).slice(0, 2);
       <h1>{siteConfig.name}</h1>
       <p class="hero-genre">{copy.hero.genre}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href={localePath(locale, "books")}>{copy.hero.ctaBooks}</a>
+        <a class="btn btn-primary" href={localePath(locale, booksPath(locale))}>{copy.hero.ctaBooks}</a>
         <a class="btn btn-ghost" href={localePath(locale, "future-projects")}>{copy.hero.ctaFuture}</a>
       </div>
     </div>
@@ -61,8 +61,8 @@ const excerptPreview = paragraphs(book?.data.excerpt).slice(0, 2);
             class="book-cover"
             src={book.data.cover}
             alt={book.data.title}
-            width="564"
-            height="851"
+            width="780"
+            height="1109"
           />
           <div>
             <p class="kicker">{copy.home.seriesKicker}</p>
@@ -80,15 +80,10 @@ const excerptPreview = paragraphs(book?.data.excerpt).slice(0, 2);
                   {retailer.name}
                 </a>
               ))}
-              <a class="btn btn-ghost" href={localePath(locale, `books/${book.data.routeSlug}`)}>
+              <a class="btn btn-ghost" href={siteConfig.purchaseUrl} rel="noopener noreferrer" target="_blank">
                 {copy.home.buyBook}
               </a>
             </div>
-            {book.data.spanishEdition && (
-              <p class="muted" style="margin-top:1.2rem;">
-                <strong>{copy.books.spanishEdition}.</strong> {book.data.spanishEdition.note}
-              </p>
-            )}
           </div>
         </div>
       </section>
@@ -100,7 +95,7 @@ const excerptPreview = paragraphs(book?.data.excerpt).slice(0, 2);
       <section class="section excerpt">
         <div class="wrap">
           <p class="kicker">{copy.home.excerptKicker}</p>
-          <h2>{book.data.title}</h2>
+          <h2>{book.data.excerptTitle ?? book.data.title}</h2>
           <p class="muted">{copy.home.excerptChapter}</p>
           <blockquote>
             {excerptPreview.map((paragraph) => (
@@ -108,7 +103,7 @@ const excerptPreview = paragraphs(book?.data.excerpt).slice(0, 2);
             ))}
           </blockquote>
           <p style="margin-top:1.5rem;">
-            <a class="btn btn-ghost" href={localePath(locale, `books/${book.data.routeSlug}`)}>
+            <a class="btn btn-ghost" href={localePath(locale, booksPath(locale, book.data.routeSlug))}>
               {copy.home.continueReading}
             </a>
           </p>
@@ -142,7 +137,7 @@ const excerptPreview = paragraphs(book?.data.excerpt).slice(0, 2);
             <p class="kicker">{book.data.series}</p>
             <h3>{siteConfig.author.name}</h3>
             <p class="lead">{copy.home.purchase}</p>
-            <a class="btn btn-ember" href={localePath(locale, `books/${book.data.routeSlug}`)}>
+            <a class="btn btn-ember" href={siteConfig.purchaseUrl} rel="noopener noreferrer" target="_blank">
               {copy.home.purchase}
             </a>
           </div>

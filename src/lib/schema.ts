@@ -1,5 +1,5 @@
 import { siteConfig, type Locale } from "../config/site";
-import { localePath } from "../i18n/utils";
+import { booksPath, localePath } from "../i18n/utils";
 
 export function personSchema(locale: Locale): Record<string, unknown> {
   return {
@@ -36,7 +36,7 @@ export function bookSchema(
     },
     description: book.blurb.replace(/\s+/g, " ").trim(),
     image: book.cover ? new URL(book.cover, siteConfig.url).href : undefined,
-    url: new URL(localePath(locale, `books/${book.routeSlug}`), siteConfig.url).href,
+    url: new URL(localePath(locale, booksPath(locale, book.routeSlug)), siteConfig.url).href,
     inLanguage: locale,
     bookFormat: "https://schema.org/Paperback",
     publisher: {

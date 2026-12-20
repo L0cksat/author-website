@@ -19,6 +19,7 @@ const books = defineCollection({
     locale: localeSchema,
     routeSlug: z.string(),
     title: z.string(),
+    excerptTitle: z.string().optional(),
     series: z.string(),
     bookNumber: z.number().int().positive(),
     subtitle: z.string().optional(),

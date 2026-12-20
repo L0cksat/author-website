@@ -30,7 +30,16 @@ export default defineConfig({
     "/media-information": "/en/media-kit",
     "/product/children-of-jambheria-book-1-the-procestian-war":
       "/en/books/children-of-jambheria-the-procestian-war",
+    "/books": "/libros",
     "/books/children-of-jambheria-book-1-the-procestian-war":
-      "/books/children-of-jambheria-the-procestian-war",
+      "/libros/children-of-jambheria-the-procestian-war",
+    "/books/children-of-jambheria-the-procestian-war":
+      "/libros/children-of-jambheria-the-procestian-war",
+    "/books/children-of-jambheria-the-search-for-procestious":
+      "/libros/children-of-jambheria-the-search-for-procestious",
+    "/books/children-of-jambheria-the-dark-nebula":
+      "/libros/children-of-jambheria-the-dark-nebula",
+    "/books/children-of-jambheria-the-core":
+      "/libros/children-of-jambheria-the-core",
   },
 });

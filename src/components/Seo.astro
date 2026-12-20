@@ -1,6 +1,12 @@
 ---
 import { siteConfig, type Locale } from "../config/site";
-import { htmlLang, localePath, ogLocale, stripLocalePrefix } from "../i18n/utils";
+import {
+  htmlLang,
+  localePath,
+  mapBooksPath,
+  ogLocale,
+  stripLocalePrefix,
+} from "../i18n/utils";
 
 interface Props {
   locale: Locale;
@@ -23,10 +29,13 @@ const {
 } = Astro.props;
 
 const barePath = stripLocalePrefix(path);
-const canonicalPath = localePath(locale, barePath === "/" ? "" : barePath);
+const localeBare = mapBooksPath(barePath, locale);
+const canonicalPath = localePath(locale, localeBare === "/" ? "" : localeBare);
 const canonical = new URL(canonicalPath, siteConfig.url).href;
-const esUrl = new URL(localePath("es", barePath === "/" ? "" : barePath), siteConfig.url).href;
-const enUrl = new URL(localePath("en", barePath === "/" ? "" : barePath), siteConfig.url).href;
+const esBare = mapBooksPath(barePath, "es");
+const enBare = mapBooksPath(barePath, "en");
+const esUrl = new URL(localePath("es", esBare === "/" ? "" : esBare), siteConfig.url).href;
+const enUrl = new URL(localePath("en", enBare === "/" ? "" : enBare), siteConfig.url).href;
 const ogImage = new URL(image, siteConfig.url).href;
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
@@ -53,7 +62,7 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
-<meta name="twitter:site" content="@ChildofJambheri" />
+<meta name="twitter:site" content="@StellarPanik" />
 {
   schemas.map((schema) => (
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />

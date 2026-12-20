@@ -20,13 +20,11 @@ export const siteConfig = {
     logoWhite1x: "/assets/logos/logo-white.png",
     logoBlack: "/assets/logos/logo-black2x.png",
     favicon: "/favicon.png",
-    ogImage: "/assets/logos/seo-media-Image.jpg",
+    ogImage: "/assets/book/panico-estelar-cover.jpg",
     seoLogo: "/assets/logos/seo-logo.jpg",
     hero: "/assets/backgrounds/home-header.jpg",
-    bookCover:
-      "/assets/book/children-of-jambheria-the-procestian-war-book-cover.jpg",
-    bookCoverSmall:
-      "/assets/book/children-of-jambheria-the-procestian-war-book-cover-small.jpg",
+    bookCover: "/assets/book/panico-estelar-cover.jpg",
+    bookCoverSmall: "/assets/book/panico-estelar-cover.jpg",
     bookIntro: "/assets/backgrounds/book-intro-background.jpg",
     bookExcerpt: "/assets/backgrounds/book-excerpt-background.jpg",
     mediaKitPdf: "/assets/media-kit/children-of-jambheria-media-kit.pdf",
@@ -39,13 +37,13 @@ export const siteConfig = {
     },
     {
       id: "x",
-      label: "X / Twitter",
-      href: "https://twitter.com/ChildofJambheri",
+      label: "@StellarPanik",
+      href: "https://x.com/StellarPanik",
     },
     {
       id: "instagram",
       label: "Instagram",
-      href: "https://www.instagram.com/children_of_jambheria",
+      href: "https://www.instagram.com/stephennjonesauthor/",
     },
     {
       id: "goodreads",
@@ -54,9 +52,10 @@ export const siteConfig = {
     },
   ],
   retailers: {
-    amazon: "https://www.amazon.com/dp/B072LJVJ94",
-    smashwords: "https://www.smashwords.com/books/view/727285",
+    amazon:
+      "https://www.amazon.es/P%C3%A1nico-estelar-Los-ni%C3%B1os-Jambheria/dp/8412921089",
   },
+  purchaseUrl: "https://www.angelsfortuneditions.com/libro/panico-estelar_189522/",
   /**
    * Contact form endpoint. Replace the placeholder with a Formspree or
    * Web3Forms URL before going live. The static site posts directly to this
@@ -79,21 +78,20 @@ export const siteConfig = {
     formActionUrl: "",
   },
   /**
-   * Angels Fortune publisher badge (Barcelona).
-   * Drop the official logo at `public/assets/publisher/angels-fortune-logo.svg`
-   * (or `.png`) and, if the filename changes, update `logoPath` below.
-   * Leave `logoPath` pointing at the placeholder until the official file is ready.
+   * Angels Fortune publisher badge.
+   * Official logo: `public/assets/publisher/angels-fortune-logo.png`
    */
   publisher: {
-    name: "Angels Fortune",
+    name: "Grupo Editorial Angels Fortune",
     location: "Barcelona",
-    logoPath: "/assets/publisher/angels-fortune-logo.svg",
-    url: "",
+    logoPath: "/assets/publisher/angels-fortune-logo.png",
+    url: "https://www.angelsfortuneditions.com/",
   },
   artCredit: {
     name: "Jose Gabriel",
     url: "https://artofjosegabriel.com/",
   },
+  coverCredit: "Cover art by Adrián Garre",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

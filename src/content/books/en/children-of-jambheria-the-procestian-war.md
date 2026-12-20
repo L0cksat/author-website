@@ -1,14 +1,15 @@
 ---
 locale: en
 routeSlug: children-of-jambheria-the-procestian-war
-title: "Children of Jambheria: Book 1 - The Procestian War"
-series: Children of Jambheria
+title: "Stellar Panic - The Children of Jambheria (Book I)"
+excerptTitle: "Stellar Panic - The Children of Jambheria"
+series: The Children of Jambheria
 bookNumber: 1
-subtitle: The Procestian War
+subtitle: Stellar Panic
 status: published
 workingTitle: false
-cover: /assets/book/children-of-jambheria-the-procestian-war-book-cover.jpg
-coverSmall: /assets/book/children-of-jambheria-the-procestian-war-book-cover-small.jpg
+cover: /assets/book/panico-estelar-cover.jpg
+coverSmall: /assets/book/panico-estelar-cover.jpg
 blurb: |
   The glistening homeworld of the Jambherian race is not as idyllic as it seems, slowly the perfect utopia unravels as the sinister truth of this alien society comes to light.
 
@@ -40,16 +41,11 @@ formats:
 categories:
   - Young Adult
   - Science Fiction
-publisher: Angels Fortune
+publisher: Grupo Editorial Angels Fortune
 publisherLocation: Barcelona
 retailers:
   - name: Amazon
-    url: https://www.amazon.com/dp/B072LJVJ94
-  - name: Smashwords
-    url: https://www.smashwords.com/books/view/727285
-spanishEdition:
-  available: false
-  note: A Spanish edition slot is reserved. Retailer links will be added when it is available.
+    url: https://www.amazon.es/P%C3%A1nico-estelar-Los-ni%C3%B1os-Jambheria/dp/8412921089
 featured: true
 order: 1
 ---

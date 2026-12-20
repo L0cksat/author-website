@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { type Locale } from "../config/site";
+import { siteConfig, type Locale } from "../config/site";
 import { t } from "../i18n/ui";
-import { localePath } from "../i18n/utils";
+import { booksPath, localePath } from "../i18n/utils";
 import { getBook, paragraphs } from "../lib/content";
 import { bookSchema, personSchema } from "../lib/schema";
 
@@ -24,7 +24,7 @@ if (!book) {
   locale={locale}
   title={`${book.data.title} | Stephen N. Jones`}
   description={book.data.blurb.split("\n")[0] ?? copy.meta.booksDescription}
-  path={localePath(locale, `books/${book.data.routeSlug}`)}
+  path={localePath(locale, booksPath(locale, book.data.routeSlug))}
   image={book.data.cover ?? undefined}
   type="book"
   jsonLd={[
@@ -55,8 +55,8 @@ if (!book) {
             class="book-cover"
             src={book.data.cover}
             alt={book.data.title}
-            width="564"
-            height="851"
+            width="780"
+            height="1109"
           />
         )
       }
@@ -79,6 +79,9 @@ if (!book) {
                     {retailer.name}
                   </a>
                 ))}
+                <a class="btn btn-primary" href={siteConfig.purchaseUrl} rel="noopener noreferrer" target="_blank">
+                  {copy.home.buyBook}
+                </a>
               </div>
             </>
           )
@@ -90,14 +93,6 @@ if (!book) {
             {book.data.publisherLocation ? ` · ${book.data.publisherLocation}` : ""}
           </p>
         </div>
-        {
-          book.data.spanishEdition && (
-            <div class="panel" style="margin-top:1rem;">
-              <p class="kicker">{copy.books.spanishEdition}</p>
-              <p class="lead">{book.data.spanishEdition.note}</p>
-            </div>
-          )
-        }
       </div>
     </div>
   </section>
@@ -116,7 +111,7 @@ if (!book) {
   }
   <section class="section">
     <div class="wrap">
-      <a class="btn btn-ghost" href={localePath(locale, "books")}>{copy.books.back}</a>
+      <a class="btn btn-ghost" href={localePath(locale, booksPath(locale))}>{copy.books.back}</a>
     </div>
   </section>
 </BaseLayout>

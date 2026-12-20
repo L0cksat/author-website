@@ -1,18 +1,18 @@
 ---
 locale: en
 routeSlug: children-of-jambheria-the-dark-nebula
-title: "Children of Jambheria: The Dark Nebula"
-series: Children of Jambheria
+title: "The Dark Nebula - The Children of Jambheria (Book III)"
+series: The Children of Jambheria
 bookNumber: 3
 subtitle: The Dark Nebula
 status: forthcoming
 workingTitle: true
-blurb: Book 3 of the Children of Jambheria series. Working title.
+blurb: Book III of The Children of Jambheria series. Working title.
 formats: []
 categories:
   - Young Adult
   - Science Fiction
-publisher: Angels Fortune
+publisher: Grupo Editorial Angels Fortune
 publisherLocation: Barcelona
 retailers: []
 featured: false

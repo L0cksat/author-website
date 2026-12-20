@@ -2,7 +2,7 @@
 
 Bilingual Astro site for science-fiction author **Stephen N. Jones** and the *Children of Jambheria* series.
 
-Spanish is the default language (`/`). English lives under `/en/`. The header `ES | EN` switcher keeps the visitor on the matching page.
+Spanish is the default language (`/`). English lives under `/en/`. The Spanish books index is `/libros`; the English books index is `/en/books`. The header `ES | EN` switcher keeps the visitor on the matching page.
 
 ## Run locally
 
@@ -44,9 +44,9 @@ To show it, set `enabled: true` and paste the Mailchimp form action URL. No API 
 
 The footer includes an Angels Fortune (Barcelona) badge. The placeholder emblem is:
 
-`public/assets/publisher/angels-fortune-logo.svg`
+`public/assets/publisher/angels-fortune-logo.png`
 
-Replace that file with the official logo, or drop a new file in the same folder and update `publisher.logoPath` in `src/config/site.ts`.
+The official Grupo Editorial Angels Fortune logo is already in place. To swap it later, replace that file or update `publisher.logoPath` in `src/config/site.ts`.
 
 ## Old WordPress URLs
 

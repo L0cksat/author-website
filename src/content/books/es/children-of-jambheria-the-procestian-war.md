@@ -1,14 +1,15 @@
 ---
 locale: es
 routeSlug: children-of-jambheria-the-procestian-war
-title: "Children of Jambheria: Book 1 - The Procestian War"
-series: Children of Jambheria
+title: "Pánico Estelar - Los niños de Jambheria (Libro I)"
+excerptTitle: "Pánico Estelar - Los niños de Jambheria"
+series: Los niños de Jambheria
 bookNumber: 1
-subtitle: La Guerra Procestiana
+subtitle: Pánico Estelar
 status: published
 workingTitle: false
-cover: /assets/book/children-of-jambheria-the-procestian-war-book-cover.jpg
-coverSmall: /assets/book/children-of-jambheria-the-procestian-war-book-cover-small.jpg
+cover: /assets/book/panico-estelar-cover.jpg
+coverSmall: /assets/book/panico-estelar-cover.jpg
 blurb: |
   El resplandeciente mundo natal de la raza jambheriana no es tan idílico como parece: poco a poco, la utopía perfecta se deshace a medida que sale a la luz la verdad siniestra de esta sociedad alienígena.
 
@@ -22,7 +23,7 @@ blurb: |
 
   Protos, el héroe jambheriano, decide tomar el asunto en sus propias manos, pero cuando sus experimentos siguen fracasando, la pregunta permanece: ¿quedarse, luchar y arriesgar la aniquilación, o escapar de su mundo natal devastado con los últimos supervivientes de su raza?
 
-  El futuro de los Children of Jambheria y de toda la galaxia depende del desenlace de la guerra procestiana.
+  El futuro de Los niños de Jambheria y de toda la galaxia depende del desenlace de la guerra procestiana.
 excerptLabel: Extracto del libro 1, capítulo 11
 excerpt: |
   Estaban trabados en una batalla intensa; sus movimientos eran tan cegadoramente rápidos que el exceso de fuerza causaba aún más daño a lo que quedaba del vestíbulo.
@@ -40,16 +41,11 @@ formats:
 categories:
   - Juvenil
   - Ciencia ficción
-publisher: Angels Fortune
+publisher: Grupo Editorial Angels Fortune
 publisherLocation: Barcelona
 retailers:
   - name: Amazon
-    url: https://www.amazon.com/dp/B072LJVJ94
-  - name: Smashwords
-    url: https://www.smashwords.com/books/view/727285
-spanishEdition:
-  available: false
-  note: La edición en español está reservada. Los enlaces de compra se añadirán cuando esté disponible.
+    url: https://www.amazon.es/P%C3%A1nico-estelar-Los-ni%C3%B1os-Jambheria/dp/8412921089
 featured: true
 order: 1
 ---

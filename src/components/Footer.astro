@@ -17,25 +17,18 @@ const year = new Date().getFullYear();
     <div>
       <p class="kicker">{copy.footer.publishedBy}</p>
       <div class="publisher-badge">
-        {
-          siteConfig.publisher.url ? (
-            <a href={siteConfig.publisher.url} rel="noopener noreferrer">
-              <img
-                src={siteConfig.publisher.logoPath}
-                width="240"
-                height="64"
-                alt={`${siteConfig.publisher.name}, ${siteConfig.publisher.location}`}
-              />
-            </a>
-          ) : (
-            <img
-              src={siteConfig.publisher.logoPath}
-              width="240"
-              height="64"
-              alt={`${siteConfig.publisher.name}, ${siteConfig.publisher.location}`}
-            />
-          )
-        }
+        <a
+          href="https://www.angelsfortuneditions.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src={siteConfig.publisher.logoPath}
+            width="310"
+            height="277"
+            alt={`${siteConfig.publisher.name}, ${siteConfig.publisher.location}`}
+          />
+        </a>
       </div>
       <p class="muted">{siteConfig.publisher.name} · {copy.footer.publisherNote}</p>
     </div>
@@ -46,6 +39,7 @@ const year = new Date().getFullYear();
       <a href={localePath(locale, "contact")}>{copy.nav.contact}</a>
     </nav>
     <div>
+      <p class="muted">{siteConfig.coverCredit}</p>
       <p class="muted">
         {copy.footer.artCredit}{" "}
         <a href={siteConfig.artCredit.url} rel="noopener noreferrer" target="_blank">

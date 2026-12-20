@@ -1,7 +1,7 @@
 ---
 import { siteConfig, type Locale } from "../config/site";
 import { t } from "../i18n/ui";
-import { localePath, stripLocalePrefix } from "../i18n/utils";
+import { booksPath, booksSegment, localePath, stripLocalePrefix } from "../i18n/utils";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 
 interface Props {
@@ -14,7 +14,11 @@ const current = stripLocalePrefix(Astro.url.pathname);
 
 const links = [
   { href: localePath(locale), label: copy.nav.home, match: "/" },
-  { href: localePath(locale, "books"), label: copy.nav.books, match: "/books" },
+  {
+    href: localePath(locale, booksPath(locale)),
+    label: copy.nav.books,
+    match: `/${booksSegment(locale)}`,
+  },
   {
     href: localePath(locale, "future-projects"),
     label: copy.nav.future,
