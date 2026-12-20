@@ -96,6 +96,8 @@ export const ui = {
         "Más allá de las novelas, el universo de Pánico Estelar se abre a una época posterior, cuando la humanidad ha contactado con diversas formas de vida alienígena y ha forjado relaciones con esas especies. Cientos de años después nació una federación entre una alianza de humanos y esas razas alienígenas: la Unión Federada Galáctica.",
       meetCharacters:
         "Conoce a los personajes que habitan el universo de Pánico Estelar.",
+      anthologyTitle: "Relatos cortos y la Antología de Pánico Estelar",
+      manuscriptFinished: "Manuscrito terminado",
       race: "Raza",
       openBio: "Leer biografía",
       closeBio: "Cerrar biografía",
@@ -269,6 +271,8 @@ export const ui = {
         "Beyond the novels, the Stellar Panic universe reaches a later age, when humans have contacted many kinds of alien life and formed lasting relationships with those species. Hundreds of years later, an alliance of humans and alien races became a federation known as the Galactic Federate Union.",
       meetCharacters:
         "Meet the characters who inhabit the Stellar Panic universe.",
+      anthologyTitle: "Short stories and the Stellar Panic Anthology",
+      manuscriptFinished: "Manuscript finished",
       race: "Race",
       openBio: "Read biography",
       closeBio: "Close biography",

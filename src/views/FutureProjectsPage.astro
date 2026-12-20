@@ -15,6 +15,19 @@ const copy = t(locale);
 const books = (await getBooks(locale)).filter((book) => book.data.status === "forthcoming");
 const characters = await getCharacters(locale);
 
+const anthology =
+  locale === "es"
+    ? [
+        { title: "Stellar Panic - Lethal Business", finished: true },
+        { title: "Stellar Panic - The Ryan Kervain Chronicles", finished: true },
+        { title: "Stellar Panic - Hammer Rise (título provisional)", finished: false },
+      ]
+    : [
+        { title: "Stellar Panic - Lethal Business", finished: true },
+        { title: "Stellar Panic - The Ryan Kervain Chronicles", finished: true },
+        { title: "Stellar Panic - Hammer Rise (working title)", finished: false },
+      ];
+
 const adamsArm =
   locale === "es"
     ? [
@@ -102,6 +115,19 @@ const adamsArm =
             </details>
           ))
         }
+      </div>
+      <div class="anthology">
+        <h3>{copy.future.anthologyTitle}</h3>
+        <div class="project-grid">
+          {
+            anthology.map((story) => (
+              <article class="project-card">
+                <h3>{story.title}</h3>
+                {story.finished && <h6 class="badge">{copy.future.manuscriptFinished}</h6>}
+              </article>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
