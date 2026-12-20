@@ -7,7 +7,7 @@ bookNumber: 2
 subtitle: The Search for Procestious
 status: forthcoming
 workingTitle: false
-blurb: Book II of The Children of Jambheria series.
+blurb: Book II of the Stellar Panic series.
 formats: []
 categories:
   - Young Adult

@@ -134,10 +134,9 @@ const excerptPreview = paragraphs(book?.data.excerpt).slice(0, 2);
       {
         book && (
           <div class="panel">
-            <p class="kicker">{book.data.series}</p>
+            <p class="kicker">{copy.home.seriesName}</p>
             <h3>{siteConfig.author.name}</h3>
-            <p class="lead">{copy.home.purchase}</p>
-            <a class="btn btn-ember" href={siteConfig.purchaseUrl} rel="noopener noreferrer" target="_blank">
+            <a class="btn btn-ember purchase-card-btn" href={siteConfig.purchaseUrl} rel="noopener noreferrer" target="_blank">
               {copy.home.purchase}
             </a>
           </div>

@@ -7,7 +7,7 @@ bookNumber: 4
 subtitle: El Núcleo
 status: forthcoming
 workingTitle: true
-blurb: Libro IV de la serie Los niños de Jambheria. Título provisional.
+blurb: Libro IV de la serie Pánico Estelar. Título provisional.
 formats: []
 categories:
   - Juvenil

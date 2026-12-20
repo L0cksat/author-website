@@ -7,7 +7,7 @@ bookNumber: 3
 subtitle: La Nebulosa Oscura
 status: forthcoming
 workingTitle: true
-blurb: Libro III de la serie Los niños de Jambheria. Título provisional.
+blurb: Libro III de la serie Pánico Estelar. Título provisional.
 formats: []
 categories:
   - Juvenil

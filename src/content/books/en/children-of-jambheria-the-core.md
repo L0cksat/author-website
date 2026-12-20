@@ -7,7 +7,7 @@ bookNumber: 4
 subtitle: The Core
 status: forthcoming
 workingTitle: true
-blurb: Book IV of The Children of Jambheria series. Working title.
+blurb: Book IV of the Stellar Panic series. Working title.
 formats: []
 categories:
   - Young Adult

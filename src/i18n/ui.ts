@@ -62,7 +62,8 @@ export const ui = {
       futureKicker: "Obra próxima de Stephen",
       futureTitle: "Proyectos futuros",
       futureLead:
-        "Descubre otros proyectos de Stephen, incluida la continuación de la serie Los niños de Jambheria.",
+        "Descubre otros proyectos de Stephen, incluida la continuación de la serie Pánico Estelar.",
+      seriesName: "Pánico Estelar",
       futureCta: "Proyectos futuros",
       formats: "Disponible en tapa blanda y libro electrónico",
     },
@@ -233,7 +234,8 @@ export const ui = {
       futureKicker: "Upcoming work from Stephen",
       futureTitle: "Future Projects",
       futureLead:
-        "Discover Stephen's other projects including the continuation of the Children of Jambheria series.",
+        "Discover Stephen's other projects including the continuation of the Stellar Panic series.",
+      seriesName: "Stellar Panic",
       futureCta: "Future Projects",
       formats: "Available in Paperback and eBook formats",
     },

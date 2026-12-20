@@ -7,7 +7,7 @@ bookNumber: 2
 subtitle: En busca de Procestious
 status: forthcoming
 workingTitle: false
-blurb: Libro II de la serie Los niños de Jambheria.
+blurb: Libro II de la serie Pánico Estelar.
 formats: []
 categories:
   - Juvenil

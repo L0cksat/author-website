@@ -399,6 +399,10 @@ h3 {
   box-shadow: var(--shadow);
 }
 
+.purchase-card-btn {
+  margin-top: 1rem;
+}
+
 .badge-row {
   display: flex;
   flex-wrap: wrap;

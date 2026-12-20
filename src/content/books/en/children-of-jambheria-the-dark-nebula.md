@@ -7,7 +7,7 @@ bookNumber: 3
 subtitle: The Dark Nebula
 status: forthcoming
 workingTitle: true
-blurb: Book III of The Children of Jambheria series. Working title.
+blurb: Book III of the Stellar Panic series. Working title.
 formats: []
 categories:
   - Young Adult
