@@ -12,7 +12,7 @@ export const ui = {
         "Libros de Stephen N. Jones, incluida la novela Pánico Estelar - Los niños de Jambheria.",
       futureTitle: "Proyectos futuros | Stephen N. Jones",
       futureDescription:
-        "Continuación de Los niños de Jambheria, el cómic ilustrado y nuevos proyectos de Stephen N. Jones.",
+        "La continuación de la serie Pánico Estelar, el lore de su universo y nuevos proyectos de Stephen N. Jones.",
       aboutTitle: "Sobre el autor | Stephen N. Jones",
       aboutDescription:
         "Biografía de Stephen N. Jones, autor de ciencia ficción nacido en Swansea y afincado en España.",
@@ -89,12 +89,12 @@ export const ui = {
       title: "Proyectos futuros",
       seriesKicker: "Libros de Los niños de Jambheria",
       seriesTitle: "La serie continúa…",
-      comicKicker: "Cómic de Los niños de Jambheria",
-      comicTitle: "La historia continúa en un cómic ilustrado",
-      comicBody:
-        "La historia se sitúa en una línea temporal futura, cuando la humanidad ha contactado con diversas formas de vida alienígena y, a través de ese contacto, ha forjado relaciones con esas especies. Cientos de años después nació una federación entre una alianza de humanos y esas razas alienígenas: la Unión Federada Galáctica.",
+      loreKicker: "Lore de Pánico Estelar",
+      loreTitle: "El universo de Pánico Estelar",
+      loreBody:
+        "Más allá de las novelas, el universo de Pánico Estelar se abre a una época posterior, cuando la humanidad ha contactado con diversas formas de vida alienígena y ha forjado relaciones con esas especies. Cientos de años después nació una federación entre una alianza de humanos y esas razas alienígenas: la Unión Federada Galáctica.",
       meetCharacters:
-        "Conoce a los personajes del cómic Los niños de Jambheria.",
+        "Conoce a los personajes que habitan el universo de Pánico Estelar.",
       race: "Raza",
       openBio: "Leer biografía",
       closeBio: "Cerrar biografía",
@@ -184,7 +184,7 @@ export const ui = {
         "Books by Stephen N. Jones, including Stellar Panic - The Children of Jambheria.",
       futureTitle: "Future Projects | Stephen N. Jones",
       futureDescription:
-        "The continuing Children of Jambheria series, illustrated comic, and new work from Stephen N. Jones.",
+        "The continuing Stellar Panic series, the lore of its universe, and new work from Stephen N. Jones.",
       aboutTitle: "About the Author | Stephen N. Jones",
       aboutDescription:
         "Biography of Stephen N. Jones, science fiction author born in Swansea and based in Spain.",
@@ -260,12 +260,12 @@ export const ui = {
       title: "Future Projects",
       seriesKicker: "The Children of Jambheria Books",
       seriesTitle: "The series continues...",
-      comicKicker: "Children of Jambheria Comic",
-      comicTitle: "The story continues in an illustrated comic",
-      comicBody:
-        "The story is set in a timeline in the future, where humans have contacted various types of alien life, and through that contact, they formed relationships with these species. Hundreds of years later, a federation was born between an alliance of humans and these alien races, this federation was called the Galactic Federate Union.",
+      loreKicker: "Stellar Panic lore",
+      loreTitle: "The Stellar Panic universe",
+      loreBody:
+        "Beyond the novels, the Stellar Panic universe reaches a later age, when humans have contacted many kinds of alien life and formed lasting relationships with those species. Hundreds of years later, an alliance of humans and alien races became a federation known as the Galactic Federate Union.",
       meetCharacters:
-        "Meet the characters from the Children of Jambheria comic book.",
+        "Meet the characters who inhabit the Stellar Panic universe.",
       race: "Race",
       openBio: "Read biography",
       closeBio: "Close biography",
