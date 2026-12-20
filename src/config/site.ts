@@ -58,16 +58,11 @@ export const siteConfig = {
   },
   purchaseUrl: "https://www.angelsfortuneditions.com/libro/panico-estelar_189522/",
   /**
-   * Contact form endpoint. Replace the placeholder with a Formspree or
-   * Web3Forms URL before going live. The static site posts directly to this
-   * address; no mailbox is hardcoded.
-   *
-   * Examples:
-   *   https://formspree.io/f/your-form-id
-   *   https://api.web3forms.com/submit
+   * Contact form. The static page opens the visitor's mail client with a
+   * mailto link. Subject and body are encoded in the Contact page script.
    */
   contact: {
-    formActionUrl: "https://formspree.io/f/placeholder",
+    email: "nicky@stephennicholasjones.com",
     honeypotField: "company_website",
   },
   /**

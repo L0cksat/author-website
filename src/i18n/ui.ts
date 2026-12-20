@@ -147,8 +147,8 @@ export const ui = {
       send: "Enviar mensaje",
       honeypot: "No rellenes este campo",
       required: "Este campo es obligatorio.",
-      unavailable:
-        "El formulario estará activo cuando se configure el destino de envío.",
+      mailtoName: "Nombre",
+      mailtoEmail: "Correo electrónico",
     },
     privacy: {
       title: "Política de privacidad",
@@ -320,8 +320,8 @@ export const ui = {
       send: "Send message",
       honeypot: "Leave this field empty",
       required: "This field is required.",
-      unavailable:
-        "The contact form will send once the delivery endpoint is configured.",
+      mailtoName: "Name",
+      mailtoEmail: "Email",
     },
     privacy: {
       title: "Privacy Policy",

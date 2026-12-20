@@ -28,7 +28,7 @@ npm run preview
 
 ## Contact form
 
-Set `contact.formActionUrl` in `src/config/site.ts` to a Formspree or Web3Forms endpoint before going live. The current value is a placeholder, so the form stays visible but does not post to a dead third-party URL. The form includes a honeypot field and HTML validation. No mailbox is hardcoded.
+The contact form opens the visitor's mail client with a message addressed to `contact.email` in `src/config/site.ts` (`nicky@stephennicholasjones.com`). Subject and body are URL-encoded. The form includes a honeypot field and HTML validation.
 
 ## Newsletter
 

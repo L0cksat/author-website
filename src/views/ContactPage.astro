@@ -12,9 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = t(locale);
-const formReady =
-  siteConfig.contact.formActionUrl.length > 0 &&
-  !siteConfig.contact.formActionUrl.includes("placeholder");
+const mailtoHref = `mailto:${siteConfig.contact.email}`;
 ---
 
 <BaseLayout
@@ -29,6 +27,9 @@ const formReady =
       <p class="kicker">{copy.contact.kicker}</p>
       <h1>{copy.contact.title}</h1>
       <p class="lead">{copy.contact.lead}</p>
+      <p class="muted">
+        <a href={mailtoHref}>{siteConfig.contact.email}</a>
+      </p>
     </div>
   </section>
   <Newsletter locale={locale} />
@@ -36,8 +37,9 @@ const formReady =
     <div class="wrap">
       <form
         class="form panel contact-form"
-        action={formReady ? siteConfig.contact.formActionUrl : undefined}
-        method={formReady ? "post" : undefined}
+        id="contact-form"
+        action={mailtoHref}
+        method="get"
       >
         <label class="hp" aria-hidden="true">
           {copy.contact.honeypot}
@@ -64,21 +66,36 @@ const formReady =
           {copy.contact.message}
           <textarea name="message" required minlength="10"></textarea>
         </label>
-        {
-          formReady ? (
-            <button class="btn btn-primary" type="submit">
-              {copy.contact.send}
-            </button>
-          ) : (
-            <>
-              <p class="muted">{copy.contact.unavailable}</p>
-              <button class="btn btn-primary" type="submit" disabled>
-                {copy.contact.send}
-              </button>
-            </>
-          )
-        }
+        <button class="btn btn-primary" type="submit">
+          {copy.contact.send}
+        </button>
       </form>
     </div>
   </section>
 </BaseLayout>
+
+<script
+  define:vars={{
+    recipient: siteConfig.contact.email,
+    honeypotField: siteConfig.contact.honeypotField,
+    nameLabel: copy.contact.mailtoName,
+    emailLabel: copy.contact.mailtoEmail,
+  }}
+>
+  const form = document.querySelector("#contact-form");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
+
+    const data = new FormData(form);
+    if (String(data.get(honeypotField) || "").trim()) return;
+
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const subject = String(data.get("subject") || "").trim();
+    const message = String(data.get("message") || "").trim();
+    const body = `${nameLabel}: ${name}\n${emailLabel}: ${email}\n\n${message}`;
+    const href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = href;
+  });
+</script>
