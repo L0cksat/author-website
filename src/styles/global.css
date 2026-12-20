@@ -663,6 +663,29 @@ h3 {
   height: auto;
 }
 
+.art-credit {
+  display: grid;
+  justify-items: start;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0.7rem;
+}
+
+.art-credit p {
+  margin: 0;
+}
+
+.art-credit-logo-link {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.art-credit-logo {
+  width: min(12.5rem, 72vw);
+  height: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.88;
+}
+
 .muted {
   color: var(--ink-dim);
   font-size: 0.92rem;

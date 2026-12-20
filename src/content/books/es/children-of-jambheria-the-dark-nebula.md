@@ -1,7 +1,7 @@
 ---
 locale: es
 routeSlug: children-of-jambheria-the-dark-nebula
-title: "La Nebulosa Oscura - Los niños de Jambheria (Libro III)"
+title: "Pánico Estelar - La Nebulosa Oscura (Libro III)"
 series: Los niños de Jambheria
 bookNumber: 3
 subtitle: La Nebulosa Oscura

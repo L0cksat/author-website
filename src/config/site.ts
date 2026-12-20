@@ -89,7 +89,8 @@ export const siteConfig = {
   },
   artCredit: {
     name: "Jose Gabriel",
-    url: "https://artofjosegabriel.com/",
+    url: "https://artofjosegabriel.jimdoweb.com/",
+    logoPath: "/assets/credits/jose-gabriel-logo.png",
   },
   coverCredit: "Cover art by Adrián Garre",
 } as const;

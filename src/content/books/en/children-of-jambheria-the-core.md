@@ -1,7 +1,7 @@
 ---
 locale: en
 routeSlug: children-of-jambheria-the-core
-title: "The Core - The Children of Jambheria (Book IV)"
+title: "Stellar Panic - The Core (Book IV)"
 series: The Children of Jambheria
 bookNumber: 4
 subtitle: The Core

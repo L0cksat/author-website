@@ -1,7 +1,7 @@
 ---
 locale: en
 routeSlug: children-of-jambheria-the-dark-nebula
-title: "The Dark Nebula - The Children of Jambheria (Book III)"
+title: "Stellar Panic - The Dark Nebula (Book III)"
 series: The Children of Jambheria
 bookNumber: 3
 subtitle: The Dark Nebula

@@ -1,7 +1,7 @@
 ---
 locale: en
 routeSlug: children-of-jambheria-the-search-for-procestious
-title: "The Search for Procestious - The Children of Jambheria (Book II)"
+title: "Stellar Panic - The Search for Procestious (Book II)"
 series: The Children of Jambheria
 bookNumber: 2
 subtitle: The Search for Procestious

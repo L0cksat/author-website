@@ -1,7 +1,7 @@
 ---
 locale: es
 routeSlug: children-of-jambheria-the-search-for-procestious
-title: "En busca de Procestious - Los niños de Jambheria (Libro II)"
+title: "Pánico Estelar - En busca de Procestious (Libro II)"
 series: Los niños de Jambheria
 bookNumber: 2
 subtitle: En busca de Procestious

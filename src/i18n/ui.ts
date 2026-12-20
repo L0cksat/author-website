@@ -49,7 +49,7 @@ export const ui = {
       ctaFuture: "Proyectos futuros",
     },
     home: {
-      seriesKicker: "Serie Los niños de Jambheria",
+      seriesKicker: "Serie Pánico Estelar",
       seriesTitle: "Presentamos",
       buyBook: "Comprar el libro",
       excerptKicker: "Un extracto de",
@@ -220,7 +220,7 @@ export const ui = {
       ctaFuture: "Future projects",
     },
     home: {
-      seriesKicker: "The Children of Jambheria Series",
+      seriesKicker: "The Stellar Panic Series",
       seriesTitle: "Introducing the",
       buyBook: "Buy the book",
       excerptKicker: "An excerpt from",

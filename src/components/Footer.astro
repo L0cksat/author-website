@@ -40,12 +40,28 @@ const year = new Date().getFullYear();
     </nav>
     <div>
       <p class="muted">{siteConfig.coverCredit}</p>
-      <p class="muted">
-        {copy.footer.artCredit}{" "}
-        <a href={siteConfig.artCredit.url} rel="noopener noreferrer" target="_blank">
-          {siteConfig.artCredit.name}
+      <div class="art-credit">
+        <p class="muted">
+          {copy.footer.artCredit}{" "}
+          <a href={siteConfig.artCredit.url} rel="noopener noreferrer" target="_blank">
+            {siteConfig.artCredit.name}
+          </a>
+        </p>
+        <a
+          class="art-credit-logo-link"
+          href={siteConfig.artCredit.url}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <img
+            class="art-credit-logo"
+            src={siteConfig.artCredit.logoPath}
+            width="383"
+            height="238"
+            alt={siteConfig.artCredit.name}
+          />
         </a>
-      </p>
+      </div>
       <p class="muted">© {year} {siteConfig.author.legalName}. {copy.footer.rights}</p>
     </div>
   </div>

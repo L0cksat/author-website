@@ -1,7 +1,7 @@
 ---
 locale: es
 routeSlug: children-of-jambheria-the-core
-title: "El Núcleo - Los niños de Jambheria (Libro IV)"
+title: "Pánico Estelar - El Núcleo (Libro IV)"
 series: Los niños de Jambheria
 bookNumber: 4
 subtitle: El Núcleo
