@@ -1,0 +1,77 @@
+name: Deploy Author Website
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: author-website-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Astro site
+        run: npm run build
+
+      - name: Check build output
+        run: test -s dist/index.html
+
+      - name: Upload static site
+        uses: appleboy/scp-action@v1.0.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          fingerprint: ${{ secrets.VPS_HOST_FINGERPRINT }}
+          source: "dist/"
+          target: ${{ secrets.VPS_TARGET_DIR }}
+          strip_components: 1
+          overwrite: true
+
+      - name: Verify remote deployment
+        uses: appleboy/ssh-action@v1.2.5
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          fingerprint: ${{ secrets.VPS_HOST_FINGERPRINT }}
+          script: |
+            set -eu
+            test -s /var/www/author.stephennicholasjones.com/index.html
+            echo "Deployment files verified."
+            ls -lah /var/www/author.stephennicholasjones.com
+
+      - name: Check public HTTPS site
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --silent --show-error \
+              https://author.stephennicholasjones.com/ \
+              --output /dev/null; then
+              echo "HTTPS check passed."
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "HTTPS check failed."
+          exit 1

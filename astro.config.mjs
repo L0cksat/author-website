@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://www.stephennjones.com",
+  site: "https://author.stephennicholasjones.com",
   output: "static",
   trailingSlash: "ignore",
   i18n: {
