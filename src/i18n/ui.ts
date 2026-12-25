@@ -169,6 +169,15 @@ export const ui = {
       publisherNote: "Casa editorial de Barcelona",
       artCredit: "Arte de",
       rights: "Todos los derechos reservados.",
+      cookieSettings: "Configuración de cookies",
+    },
+    consent: {
+      kicker: "Cookies",
+      title: "Cookies de analítica",
+      body: "Este sitio puede usar Google Analytics 4 para medir las visitas. Esas cookies solo se activan si las aceptas. Puedes cambiar tu decisión cuando quieras. Más información en la",
+      privacyLink: "política de privacidad",
+      accept: "Aceptar",
+      reject: "Rechazar",
     },
     social: {
       follow: "Sígueme",
@@ -344,6 +353,15 @@ export const ui = {
       publisherNote: "Barcelona publishing house",
       artCredit: "Art by",
       rights: "All rights reserved.",
+      cookieSettings: "Cookie settings",
+    },
+    consent: {
+      kicker: "Cookies",
+      title: "Analytics cookies",
+      body: "This site can use Google Analytics 4 to measure visits. Those cookies are set only if you accept them. You can change your choice at any time. Read more in the",
+      privacyLink: "privacy policy",
+      accept: "Accept",
+      reject: "Reject",
     },
     social: {
       follow: "Follow",
