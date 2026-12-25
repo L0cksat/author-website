@@ -15,7 +15,7 @@ export const privacyCopy: Record<
       {
         heading: "Background",
         paragraphs: [
-          "Stephen N. Jones understands that your privacy is important to you and that you care about how your personal data is used and shared online. We respect and value the privacy of everyone who visits this website (“Our Site”) and (subject to the limited exceptions in section 6, below) We do not collect personal data about you unless you contact us (see section 5, below). Any personal data We do collect will only be used as permitted by law.",
+          "Stephen N. Jones understands that your privacy is important to you and that you care about how your personal data is used and shared online. We respect and value the privacy of everyone who visits this website (“Our Site”) and (subject to the limited exceptions in sections 5 and 6, below) We do not collect personal data about you unless you contact us or you consent to optional analytics cookies (see section 5, below). Any personal data We do collect will only be used as permitted by law.",
           "Please read this Privacy Policy carefully and ensure that you understand it. Your acceptance of Our Privacy Policy is deemed to occur upon your first use of Our Site. If you do not accept and agree with this Privacy Policy, you must stop using Our Site immediately.",
         ],
       },
@@ -85,27 +85,29 @@ export const privacyCopy: Record<
       {
         heading: "5. What Data Do We Collect?",
         paragraphs: [
-          "5.1 Subject to section 5.2, We do not collect any personal data from you. We do not place cookies on your computer or device, nor do We use any other means of data collection.",
+          "5.1 Subject to sections 5.2, 5.3 and 5.4, We do not collect personal data from you while you browse Our Site. We do not use advertising cookies.",
           "5.2 If you send Us a message through the contact form, We may collect your name, your email address, and any other information which you choose to give Us.",
           "5.3 If you subscribe to Our newsletter, We may collect your email address.",
+          "5.4 Optional Google Analytics 4. When analytics is enabled on Our Site, We may use Google Analytics 4, provided by Google, to measure visits and understand how the site is used. Google Analytics 4 cookies, including “_ga” and “_ga_*”, are placed only if you click Accept on the cookie banner. The legal basis for this processing is your consent under Article 6(1)(a) of the GDPR and applicable Spanish rules, including LSSI-CE. These cookies are optional and are not required to use Our Site. You can refuse them with Reject, which is offered with the same prominence as Accept. You can later change or withdraw consent at any time with the “Cookie settings” control in the footer. If you withdraw consent, We update Google Consent Mode so analytics storage is denied and We try to delete existing “_ga” and “_ga_*” cookies from your browser. Advertising storage, ad user data and ad personalisation stay denied because Our Site does not use Google ads. Google may process analytics data on Our behalf. See Google’s privacy policy at https://policies.google.com/privacy.",
         ],
       },
       {
         heading: "6. How Do We Use Your Data?",
         paragraphs: [
           "6.1 If We do collect any personal data, it will be processed and stored securely, for no longer than is necessary in light of the reason(s) for which it was first collected. We will comply with Our obligations and safeguard your rights under GDPR, CCPA and CalOPPA guidelines at all times. For more details on security see section 7, below.",
-          "6.2 As noted above, We do not generally collect any personal data. If you contact Us and We obtain your personal details from your message, We may use them as follows:",
+          "6.2 As noted above, We do not generally collect any personal data while you browse Our Site. If you contact Us and We obtain your personal details from your message, We may use them as follows:",
           "6.2.1 To reply to your message;",
+          "6.2.2 If you consent to optional analytics cookies, We may use Google Analytics 4 usage data to understand how Our Site is used, as described in section 5.4.",
           "6.3 Any and all messages containing your personal data will be deleted no later than 60 days after the matter you contacted Us about has been resolved.",
-          "6.4 You have the right to withdraw your consent to Us using your personal data at any time, and to request that We delete it.",
-          "6.5 We will not share any of your data with any third parties for any purposes.",
+          "6.4 You have the right to withdraw your consent to Us using your personal data at any time, and to request that We delete it. For analytics cookies, you can withdraw consent with the “Cookie settings” control in the footer.",
+          "6.5 We will not share any of your data with any third parties for marketing purposes. If you consent to optional analytics, Google may process Analytics 4 data on Our behalf as described in section 5.4.",
         ],
       },
       {
         heading: "7. How and Where Do We Store Your Data?",
         paragraphs: [
           "7.1 We only keep your personal data for as long as We need to in order to use it as described above in section 6, and/or for as long as We have your permission to keep it.",
-          "7.2 Your data will be stored on cloud based storage for services such as the contact-form provider and Mailchimp.",
+          "7.2 Your data will be stored on cloud based storage for services such as the contact-form provider and Mailchimp. If you consent to optional analytics, Google Analytics 4 data is processed by Google.",
           "7.3 Data security is very important to Us, and to protect your data We have taken suitable measures to safeguard and secure any data We hold about you (even if it is only your email address).",
         ],
       },
@@ -139,7 +141,7 @@ export const privacyCopy: Record<
       {
         heading: "Antecedentes",
         paragraphs: [
-          "Stephen N. Jones entiende que tu privacidad es importante y que te importa cómo se usan y se comparten tus datos personales en internet. Respetamos y valoramos la privacidad de todas las personas que visitan este sitio web («Nuestro Sitio») y (salvo las excepciones limitadas de la sección 6) no recopilamos datos personales sobre ti salvo que te pongas en contacto con nosotros (véase la sección 5). Cualquier dato personal que sí recopilemos se usará solo en la medida en que lo permita la ley.",
+          "Stephen N. Jones entiende que tu privacidad es importante y que te importa cómo se usan y se comparten tus datos personales en internet. Respetamos y valoramos la privacidad de todas las personas que visitan este sitio web («Nuestro Sitio») y (salvo las excepciones limitadas de las secciones 5 y 6) no recopilamos datos personales sobre ti salvo que te pongas en contacto con nosotros o consientas cookies de analítica opcionales (véase la sección 5). Cualquier dato personal que sí recopilemos se usará solo en la medida en que lo permita la ley.",
           "Lee esta Política de privacidad con atención y asegúrate de comprenderla. Se considera que aceptas nuestra Política de privacidad desde el primer uso de Nuestro Sitio. Si no aceptas esta Política de privacidad, debes dejar de usar Nuestro Sitio de inmediato.",
         ],
       },
@@ -211,27 +213,29 @@ export const privacyCopy: Record<
       {
         heading: "5. ¿Qué datos recopilamos?",
         paragraphs: [
-          "5.1 Salvo lo dispuesto en la sección 5.2, no recopilamos ningún dato personal tuyo. No colocamos cookies en tu ordenador o dispositivo, ni usamos ningún otro medio de recopilación de datos.",
+          "5.1 Salvo lo dispuesto en las secciones 5.2, 5.3 y 5.4, no recopilamos datos personales tuyos mientras navegas por Nuestro Sitio. No usamos cookies publicitarias.",
           "5.2 Si nos envías un mensaje a través del formulario de contacto, podemos recopilar tu nombre, tu dirección de correo electrónico y cualquier otra información que decidas facilitarnos.",
           "5.3 Si te suscribes a nuestro boletín, podemos recopilar tu dirección de correo electrónico.",
+          "5.4 Google Analytics 4 opcional. Cuando la analítica está activada en Nuestro Sitio, podemos usar Google Analytics 4, prestado por Google, para medir las visitas y entender cómo se usa el sitio. Las cookies de Google Analytics 4, incluidas «_ga» y «_ga_*», solo se colocan si pulsas Aceptar en el aviso de cookies. La base jurídica de este tratamiento es tu consentimiento conforme al artículo 6.1.a del RGPD y a la normativa española aplicable, incluida la LSSI-CE. Estas cookies son opcionales y no son necesarias para usar Nuestro Sitio. Puedes rechazarlas con Rechazar, que se ofrece con la misma prominencia que Aceptar. Más adelante puedes cambiar o retirar el consentimiento en cualquier momento con el control «Configuración de cookies» del pie de página. Si retiras el consentimiento, actualizamos el modo de consentimiento de Google para denegar el almacenamiento de analítica e intentamos eliminar las cookies «_ga» y «_ga_*» existentes en tu navegador. El almacenamiento publicitario, los datos de usuario publicitarios y la personalización de anuncios permanecen denegados porque Nuestro Sitio no usa anuncios de Google. Google puede tratar los datos de analítica por nuestra cuenta. Consulta la política de privacidad de Google en https://policies.google.com/privacy.",
         ],
       },
       {
         heading: "6. ¿Cómo usamos tus datos?",
         paragraphs: [
           "6.1 Si recopilamos algún dato personal, se tratará y almacenará de forma segura, durante no más tiempo del necesario según el motivo o los motivos por los que se recopiló. Cumpliremos nuestras obligaciones y salvaguardaremos tus derechos conforme a las directrices del RGPD, la CCPA y la CalOPPA en todo momento. Para más detalles sobre seguridad, véase la sección 7.",
-          "6.2 Como se ha indicado, por lo general no recopilamos datos personales. Si te pones en contacto con nosotros y obtenemos tus datos personales a partir de tu mensaje, podemos usarlos de la siguiente manera:",
+          "6.2 Como se ha indicado, por lo general no recopilamos datos personales mientras navegas por Nuestro Sitio. Si te pones en contacto con nosotros y obtenemos tus datos personales a partir de tu mensaje, podemos usarlos de la siguiente manera:",
           "6.2.1 Para responder a tu mensaje;",
+          "6.2.2 Si consientes las cookies de analítica opcionales, podemos usar los datos de uso de Google Analytics 4 para entender cómo se utiliza Nuestro Sitio, según se describe en la sección 5.4.",
           "6.3 Todos los mensajes que contengan tus datos personales se eliminarán a más tardar 60 días después de que se haya resuelto el asunto por el que nos contactaste.",
-          "6.4 Tienes derecho a retirar en cualquier momento tu consentimiento para que usemos tus datos personales, y a solicitar que los eliminemos.",
-          "6.5 No compartiremos ninguno de tus datos con terceros para ningún fin.",
+          "6.4 Tienes derecho a retirar en cualquier momento tu consentimiento para que usemos tus datos personales, y a solicitar que los eliminemos. En el caso de las cookies de analítica, puedes retirar el consentimiento con el control «Configuración de cookies» del pie de página.",
+          "6.5 No compartiremos ninguno de tus datos con terceros con fines comerciales. Si consientes la analítica opcional, Google puede tratar los datos de Analytics 4 por nuestra cuenta, según se describe en la sección 5.4.",
         ],
       },
       {
         heading: "7. ¿Cómo y dónde almacenamos tus datos?",
         paragraphs: [
           "7.1 Solo conservamos tus datos personales el tiempo necesario para usarlos según lo descrito en la sección 6, y/o mientras tengamos tu permiso para conservarlos.",
-          "7.2 Tus datos se almacenarán en servicios de almacenamiento en la nube, como el proveedor del formulario de contacto y Mailchimp.",
+          "7.2 Tus datos se almacenarán en servicios de almacenamiento en la nube, como el proveedor del formulario de contacto y Mailchimp. Si consientes la analítica opcional, Google trata los datos de Google Analytics 4.",
           "7.3 La seguridad de los datos es muy importante para nosotros y, para protegerlos, hemos adoptado medidas adecuadas para salvaguardar cualquier dato que conservemos sobre ti (aunque solo sea tu dirección de correo electrónico).",
         ],
       },

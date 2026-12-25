@@ -2,6 +2,7 @@
 import { siteConfig, type Locale } from "../config/site";
 import { t } from "../i18n/ui";
 import { localePath } from "../i18n/utils";
+import { isAnalyticsEnabled } from "../lib/analytics";
 
 interface Props {
   locale: Locale;
@@ -10,6 +11,7 @@ interface Props {
 const { locale } = Astro.props;
 const copy = t(locale);
 const year = new Date().getFullYear();
+const analyticsEnabled = isAnalyticsEnabled();
 ---
 
 <footer class="site-footer">
@@ -37,6 +39,13 @@ const year = new Date().getFullYear();
       <a href={localePath(locale, "media-kit")}>{copy.nav.media}</a>
       <a href={localePath(locale, "privacy-policy")}>{copy.nav.privacy}</a>
       <a href={localePath(locale, "contact")}>{copy.nav.contact}</a>
+      {
+        analyticsEnabled && (
+          <button class="footer-cookie-settings" type="button" data-cookie-settings>
+            {copy.footer.cookieSettings}
+          </button>
+        )
+      }
     </nav>
     <div>
       <p class="muted">{siteConfig.coverCredit}</p>

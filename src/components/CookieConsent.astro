@@ -1,0 +1,210 @@
+---
+import { type Locale } from "../config/site";
+import { t } from "../i18n/ui";
+import { localePath } from "../i18n/utils";
+import { getGaMeasurementId } from "../lib/analytics";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const measurementId = getGaMeasurementId();
+const privacyHref = localePath(locale, "privacy-policy");
+---
+
+{
+  measurementId && (
+    <>
+      <script is:inline>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        gtag("consent", "default", {
+          analytics_storage: "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
+      </script>
+
+      <div
+        class="cookie-consent"
+        id="cookie-consent"
+        data-cookie-consent
+        data-ga-id={measurementId}
+        hidden
+        role="region"
+        aria-labelledby="cookie-consent-title"
+        aria-describedby="cookie-consent-copy"
+      >
+        <div class="cookie-consent-panel">
+          <p class="kicker">{copy.consent.kicker}</p>
+          <h2 id="cookie-consent-title">{copy.consent.title}</h2>
+          <p id="cookie-consent-copy">
+            {copy.consent.body}{" "}
+            <a href={privacyHref}>{copy.consent.privacyLink}</a>.
+          </p>
+          <div class="cookie-consent-actions">
+            <button class="btn cookie-consent-btn" type="button" data-consent-accept>
+              {copy.consent.accept}
+            </button>
+            <button class="btn cookie-consent-btn" type="button" data-consent-reject>
+              {copy.consent.reject}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const STORAGE_KEY = "snj-analytics-consent";
+        type ConsentChoice = "granted" | "denied";
+
+        declare global {
+          interface Window {
+            dataLayer: unknown[];
+            gtag: (...args: unknown[]) => void;
+          }
+        }
+
+        const banner = document.querySelector<HTMLElement>("[data-cookie-consent]");
+        const measurementId = banner?.dataset.gaId ?? "";
+
+        function readChoice(): ConsentChoice | null {
+          try {
+            const value = localStorage.getItem(STORAGE_KEY);
+            return value === "granted" || value === "denied" ? value : null;
+          } catch {
+            return null;
+          }
+        }
+
+        function writeChoice(choice: ConsentChoice) {
+          try {
+            localStorage.setItem(STORAGE_KEY, choice);
+          } catch {
+            // Ignore storage failures; the in-page choice still applies.
+          }
+        }
+
+        function consentPayload(analytics: ConsentChoice) {
+          return {
+            analytics_storage: analytics,
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+          };
+        }
+
+        function updateConsent(analytics: ConsentChoice) {
+          window.gtag?.("consent", "update", consentPayload(analytics));
+        }
+
+        function loadGoogleAnalytics(id: string) {
+          if (!id || document.querySelector("script[data-ga-loader]")) return;
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+          script.dataset.gaLoader = "true";
+          document.head.appendChild(script);
+          window.gtag("js", new Date());
+          window.gtag("config", id);
+        }
+
+        function cookieDomains(): string[] {
+          const hostname = window.location.hostname;
+          const domains = new Set<string>(["", hostname, `.${hostname}`]);
+          const parts = hostname.split(".").filter(Boolean);
+          if (parts.length >= 2) {
+            const root = parts.slice(-2).join(".");
+            domains.add(root);
+            domains.add(`.${root}`);
+          }
+          return [...domains];
+        }
+
+        function expireCookie(name: string) {
+          const expires = "Thu, 01 Jan 1970 00:00:00 GMT";
+          for (const domain of cookieDomains()) {
+            const domainPart = domain ? `; domain=${domain}` : "";
+            document.cookie = `${name}=; expires=${expires}; Max-Age=0; path=/${domainPart}`;
+          }
+        }
+
+        function clearAnalyticsCookies() {
+          const names = document.cookie
+            .split(";")
+            .map((part) => part.trim().split("=")[0] ?? "")
+            .filter(
+              (name) =>
+                name === "_ga" ||
+                name === "_gid" ||
+                name === "_gat" ||
+                name.startsWith("_ga_") ||
+                name.startsWith("_gat_"),
+            );
+          for (const name of names) expireCookie(name);
+          expireCookie("_ga");
+          expireCookie("_gid");
+          if (measurementId) {
+            expireCookie(`_ga_${measurementId.replace(/^G-/i, "")}`);
+          }
+        }
+
+        function showBanner(focus = false) {
+          if (!banner) return;
+          banner.hidden = false;
+          document.body.classList.add("cookie-consent-open");
+          if (focus) {
+            banner.querySelector<HTMLElement>("[data-consent-accept]")?.focus();
+          }
+        }
+
+        function hideBanner() {
+          if (!banner) return;
+          banner.hidden = true;
+          document.body.classList.remove("cookie-consent-open");
+        }
+
+        function grantAnalytics() {
+          writeChoice("granted");
+          updateConsent("granted");
+          loadGoogleAnalytics(measurementId);
+          hideBanner();
+        }
+
+        function denyAnalytics() {
+          const previouslyGranted = readChoice() === "granted";
+          writeChoice("denied");
+          updateConsent("denied");
+          if (previouslyGranted) clearAnalyticsCookies();
+          hideBanner();
+        }
+
+        banner
+          ?.querySelector("[data-consent-accept]")
+          ?.addEventListener("click", grantAnalytics);
+        banner
+          ?.querySelector("[data-consent-reject]")
+          ?.addEventListener("click", denyAnalytics);
+
+        document.querySelectorAll("[data-cookie-settings]").forEach((control) => {
+          control.addEventListener("click", () => showBanner(true));
+        });
+
+        const stored = readChoice();
+        if (stored === "granted") {
+          updateConsent("granted");
+          loadGoogleAnalytics(measurementId);
+        } else if (stored === "denied") {
+          updateConsent("denied");
+        } else {
+          showBanner();
+        }
+      </script>
+    </>
+  )
+}
